@@ -1,3 +1,4 @@
+from selenium.webdriver.support.ui import Select
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 import logging
@@ -13,8 +14,8 @@ def setup_logger():
       )
  
 def alert_message():
-
     setup_logger()
+    driver = None
 
     try:
         logging.info("Starting Chrome WebDriver")
@@ -44,8 +45,47 @@ def alert_message():
     except Exception as e:
         logging.error(f"An error occurred: {e}")
     finally:
-        driver.close()
-        logging.info("Chrome WebDriver closed")
+        if driver is not None:
+            driver.quit()
+            logging.info("Closed browser with alert")
+
+def open_tab():
+    setup_logger()
+    driver = None
+
+    try:
+        logging.info("Opening Chrome browser")
+        driver = webdriver.Chrome()
+        driver.maximize_window()
+        driver.implicitly_wait(10)
+
+        logging.info("Navigating to letskodeit")
+        driver.get("https://www.letskodeit.com/practice")
+
+        logging.info("Clicking on Open Tab button")
+        driver.find_element(By.ID, "opentab").click()
+
+        window_after = driver.window_handles[1]
+        driver.switch_to.window(window_after)
+        logging.info(f"Switched to second tab: {driver.title}")
+
+        logging.info("Selecting Category - All")
+        select_element = Select(driver.find_element(By.NAME, "categories"))
+        select_element.select_by_visible_text("All")
+
+        logging.info("Selecting Selenium Webdriver option")
+        driver.find_element(By.PARTIAL_LINK_TEXT, "Selenium WebDriver").click()
+        logging.info("Taking screenshot")
+        driver.save_screenshot("screen.png")
+
+    except Exception as e:
+        logging.error(f"An error occurred: {e}")
+
+    finally:
+        if driver is not None:
+            driver.quit()
+            logging.info("Closed browser with two tabs")
 
 if __name__ == "__main__":
     alert_message()
+    open_tab()
