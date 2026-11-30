@@ -1,6 +1,9 @@
 from logger_config import setup_logging
 import logging
 
+discount = 20
+
+
 class CarMarket:
     car_market_data = {
         "BMW": {"price": 50000, "stock": 5},
@@ -20,25 +23,37 @@ class CarMarket:
         
         
     def check_car_existence(self, brand):
-        if brand not in self.car_market_data:
-            logging.info (f"{brand} doesn't exist: ")
-            return False
+        for brand in self.car_market_data:
+            if brand not in self.car_market_data:
+                logging.info (f"{brand} doesn't exist: ")
+                return False
+            else:
+                logging.info (f"{brand} exists: ")
+                print(f"{self.car_market_data[brand]}")
+                return True
+        
+        if brand == "BMW":
+            final_price = brand["price"]
+            logging.info(f"{brand} has disacount 20 percent,price will be: ")
+            return final_price * discount/100 
         else:
-            logging.info (f"{brand} exists: ")
-            return True
+            logging.info(f"{brand} original disacount is: ")
+            return final_price
         
+    
     def show_market(self):
-        print(f"all available  car brands, prices, and stock quantities are desplayed: ")
+        print(f" All available  car brands, prices, and stock quantities are desplayed: ")
         
-        for key, value in self.car_market_data.items():
-            print(f"{key} price: {value['price']}, stock: {value['stock']}")  # OR print(f'{key}  {value}')            
+        for key, value in self.car_market_data.items(): #TODO, check function
+            logging.info(f"All available car brands,prices,and stock quantities are desplayed:{key} price: {value['price']}, stock: {value['stock']}")
+            print(f"{key} price: {value['price']}, stock: {value['stock']}")           
                 
     def calculate_price(self, brand):
-        if brand in self.car_market_data:
-            return self.car_market_data[brand] ["price"]
+        if brand in self.car_market_data: #TODO
+             return self.car_market_data[brand] ["price"]
         else:
             return None
-            
+             
             
 class MyCar(CarMarket):
     
@@ -47,36 +62,32 @@ class MyCar(CarMarket):
         self.quantity = quantity
 
     def calculate_price(self, brand):
-            for key, value in self.car_market_data.items():
-                if key == brand:
-                    if brand == "BMW":
-                        logging.info(f"{brand} has disacount 20 percent,price will be: ")
-                        return value["price"] * 0.8
-                    else:
-                        return value["price"]
-                    
-            logging.info(f"{brand} dosn't exist for calculate")
-            return None
+        exists, final_price = self.check_car_existence(brand)
 
-    def search_car(self, brand):  #Search for a car and display its brand, original price, final price, and available stock. Display a message if the car does not exist.
-        for key, value in self.car_market_data.items():
-            if key == brand:
-                final_price = self.calculate_price(brand)
-                logging.info(f"{brand} searched successfully")
-                print(f"{key} original price: {value['price']}, final price: {final_price} stock: {value['stock']}")  # OR print(f'{key}  {value}')
-                return
+        if exists:
+            return final_price
+        return None
         
-        logging.info(f"{brand} doesn't exist in our market")    
-        print(f"{brand} doesnt exist in our market")                                            
+    def search_car(self, brand):
+        brand_discount = self.check_car_existence(brand)
+        print(f" [brand_discount]' original price: {brand_discount['price']}, final price:  stock: {brand_new['stock']} ")
+            
+                # final_price = self.calculate_price(brand) #TODO durs 
+                # logging.info(f"{brand} searched successfully")
+                # print(f"{key} original price: {value['price']}, final price: {final_price} stock: {value['stock']}")  # OR print(f'{key}  {value}')
+                # return
+        
+        logging.info(f"{brand_new} doesn't exist in our market")    
+        print(f"{brand_new} doesnt exist in our market")                                            
 
     def buy_car(self, brand, quantity):     #Check availability and stock, calculate the total price, and reduce stock,after a successful purchase.#  Reject invalid quantities or insufficient stock without changing the stock.
-        for key, value in self.car_market_data.items():
+        for key, value in self.car_market_data.items(): #TODO to existans if
              if key == brand:
                  if quantity <= 0:
                      logging.error(f"Invalid quantity: {quantity}. ")
                      print("Invalid quantity")
                      return
-                 if quantity <= value["stock"]:
+                 elif quantity <= value["stock"]:
                       total_price = self.calculate_price(brand) * quantity
                       value["stock"] -= quantity
                       logging.info(f"Purchase successful: {brand},quantity: {quantity}, total price: {total_price} ")
