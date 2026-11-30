@@ -22,13 +22,15 @@ def search(browser):
     submit = driver.find_element(By.ID, "submit")
 
     search_text = "aaaa"
+
     search.send_keys(search_text)
     time.sleep(3)
     submit.click()
     time.sleep(3)
 
-    if driver.find_element(By.XPATH, '//*[@id="content"]/div/section/form/ul/li'):
-        print(f"{search_text} was not found")
+    # if driver.find_element(By.XPATH, '//*[@id="content"]/div/section/form/ul/li'):
+    #     print(f"{search_text} was not found")
+    assert "No result found" in driver.page_source, "Error message" 
 
     print(f"Running of {item} has been done successfully. ")
     driver.close()
