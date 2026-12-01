@@ -6,7 +6,7 @@ import pandas as pd
 
 class CarMarket:
     def __init__(self):
-        self.cars = {
+        self.cars = {TODO
             "BMW": {"price": 50000, "stock": 5},
             "Toyota": {"price": 30000, "stock": 5},
             "Ford": {"price": 35000, "stock": 5},
@@ -25,25 +25,20 @@ class CarMarket:
     def show_market(self):
         for brand, info in self.cars.items():
             print(f"Brand: {brand}, Price: ${info['price']}, Stock: {info['stock']}")
-    def check_car_existence(self, brand):
-            return brand in self.cars
-            
-    def show_market(self):
-        for brand, price in self.check_car_existence:
-            print(f"Brand: {brand}, Price: ${price}")
-            
+                
     def calculate_price(self, brand):
         if self.check_car_existence(brand):
             return self.cars[brand]["price"]
-            return None
+            return None else
                 
 class MyCar(CarMarket):
+    __init__
     def calculate_price(self, brand):
         price = super().calculate_price(brand)
         if price is not None:
             return None
         if brand == "BMW":
-            return price * 0.8
+            return price * 0.8 TODO
         return price  
     
     def search_car(self, brand):
@@ -54,6 +49,7 @@ class MyCar(CarMarket):
             print(f"Car found: {brand} - Original Price: ${orig_price}, Final Price: ${final_price}, Stock: {stock}")
         else: 
             print(f"Car not found: {brand}")
+            
     
     def buy_car(self, brand, quantity):
         if not self.check_car_existence(brand):
