@@ -25,7 +25,7 @@ locators = {
 
 
 def visibility_test(locators):
-    driver = webdriver.Chrome(options=options)
+    driver = webdriver.Chrome()
     driver.maximize_window()
     try:
         driver.get("http://www.uitestingplayground.com/")
