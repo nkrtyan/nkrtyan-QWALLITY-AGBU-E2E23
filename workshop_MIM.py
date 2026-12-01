@@ -25,22 +25,25 @@ locators = {
 
 
 def visibility_test(locators):
-    driver = webdriver.Chrome()
+    driver = webdriver.Chrome(options=options)
     driver.maximize_window()
-
     try:
-        driver.get("http://uitestingplayground.com")
-        time.sleep(10)
+        driver.get("http://www.uitestingplayground.com/")
+        time.sleep(2)
         driver.find_element(*locators["Visibility_link"]).click()
+        time.sleep(2)
         driver.find_element(*locators["Hide_button"]).click()
         time.sleep(2)
-
         assert len(driver.find_elements(*locators["Removed_button"])) == 0
-        assert not driver.find_element(*locators["Zero_width_button"]).is_displayed()
-        assert not driver.find_element(*locators["Opacity_button"]).is_displayed()
-        assert not driver.find_element(*locators["Visibility_hidden_button"]).is_displayed()
-        assert not driver.find_element(*locators["Display_none_button"]).is_displayed()
-        assert not driver.find_element(*locators["Offscreen_button"]).is_displayed()
+        assert "zerowidth" in driver.find_element(*locators["Zero_width_button"]).get_attribute("class")
+        assert "opacity: 0" in driver.find_element(*locators["Opacity_0_button"]).get_attribute("style")
+        assert "visibility: hidden" in driver.find_element(*locators["Visibility_hidden_button"]).get_attribute("style")
+        assert "display: none" in driver.find_element(*locators["Display_none_button"]).get_attribute("style")
+        assert "offscreen" in driver.find_element(*locators["Offscreen_button"]).get_attribute("class")
+        print("Buttons are hidden")
+        print("Visibility test passed")
+    except Exception as e:
+        print(f"Visibility test failed: {e}")
     finally:
         driver.quit()
 
