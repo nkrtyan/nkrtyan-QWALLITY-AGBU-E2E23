@@ -1,0 +1,77 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+import time
+
+driver = webdriver.Chrome()
+driver.maximize_window()
+
+driver.get("http://www.uitestingplayground.com/")
+
+visibility = driver.find_element(By.XPATH, '//a[@href="/visibility"]')
+visibility.click()
+hide_button = driver.find_element(By.ID, "hideButton")
+hide_button.click()
+
+Removed = (By.ID, "hideButton")
+Zero_Width = (By.ID, "zeroWidthButton")
+Overlapped = (By.ID, "overlappedButton")
+Opacity = (By.ID, "transparentButton")
+Visibility_Hidden = (By.ID, "transparentButton")
+Display_None = (By.ID, "notdisplayedButton")
+Offscreen = (By.ID, "offscreenButton")
+
+list_of_buttons = [Removed, Zero_Width, Overlapped, Opacity, Visibility_Hidden, Display_None, Offscreen]
+
+for item in list_of_buttons:
+elements = driver.find_elements(*item)
+
+
+time.sleep(3)
+
+if driver.find_element(By.XPATH, "//*[@id='transparentButton']").get_attribute("style"):
+    print("Removed button was hided")
+
+
+
+driver.back()
+
+progress_bar = driver.find_element(By.XPATH, "//a[@href='/progressbar']")
+progress_bar.click()
+start_button = driver.find_element(By.ID, "startButton").click()
+time.sleep(3)
+stop_button = driver.find_element(By.ID, 'stopButton').click()
+time.sleep(3)
+text = driver.find_element(By.PARTIAL_LINK_TEXT, "duration: 2890").text
+
+driver.save_screenshot("screen.png")
+
+driver.back()
+text_input = driver.find_element(By.XPATH, "//a[@href='/textinput']").click
+type_new_text = driver.find_element(By.ID, "newButtonName")
+
+entered_text = "text"
+type_new_text.send_keys(entered_text)
+
+button = driver.find_element(By.ID, "updatingButton").click
+
+if driver.find_element(By.ID, "updatingButton").get_attribute("text") == entered_text:
+    print("The button text is the same as entered text")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
