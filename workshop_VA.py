@@ -35,14 +35,12 @@ def visibility():
         
         for item in btns:
 
-            # change 2: find_elements (plural) so len() works for the removed button
             elements = driver.find_elements(*item)
 
             if item == remove_btn:
                 assert len(elements) == 0, ValueError(f"Expected 0 elements for {item}")
                 continue
 
-            # for all other buttons we need a single element
             elements = elements[0]
 
             if item == zeroWidth_btn:
@@ -64,8 +62,6 @@ def visibility():
         print("Visibility test passed!")
     except Exception as e:
         print(f"Visibility failed: {e}")
-    finally:
-        driver.quit()
 
 
 
@@ -89,8 +85,6 @@ def progress_bar():
         # print(duration)
     except Exception as e:
         print(f"Progress Bar failed: {e}")
-    finally:
-        driver.quit()
 
 
 def test_input():
@@ -105,19 +99,20 @@ def test_input():
         update_btn = driver.find_element(By.ID, "updatingButton")
         update_btn.click()
 
-        assert text in update_btn.text
+        assert text in update_btn.text, ValueError("Expected text not found")
         driver.save_screenshot("screen.png")
         print("Text input test passed")
     except Exception as e:
         print(f"Text Input failed: {e}")
-    finally:
-        driver.quit()
 
 
 if __name__ == "__main__":
     driver = make_driver()
     driver.maximize_window()
     time.sleep(2)
-    visibility()
-    progress_bar()
-    test_input()
+    try:
+        visibility()
+        progress_bar()
+        test_input()
+    finally:
+        driver.quit()
