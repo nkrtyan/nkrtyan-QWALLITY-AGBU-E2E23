@@ -3,60 +3,112 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 import time
 
-driver = webdriver.Chrome()
-driver.maximize_window()
+removed_btn= (By.ID, "removedButton")
+zeroWidth_btn = (By.ID, "zeroWidthButton")
+overlapped_btn = (By.ID, "overlappedButton")
+opacity_btn = (By.ID, "transparentButton")
+visibilityHidden_btn = (By.ID, "invisibleButton")
+displayNone_btn = (By.ID, "notdisplayedButton")
+offscreen_btn = (By.ID, "offscreenButton")
 
-driver.get("http://www.uitestingplayground.com/")
-
-visibility = driver.find_element(By.XPATH, '//a[@href="/visibility"]')
-visibility.click()
-hide_button = driver.find_element(By.ID, "hideButton")
-hide_button.click()
-
-Removed = (By.ID, "hideButton")
-Zero_Width = (By.ID, "zeroWidthButton")
-Overlapped = (By.ID, "overlappedButton")
-Opacity = (By.ID, "transparentButton")
-Visibility_Hidden = (By.ID, "transparentButton")
-Display_None = (By.ID, "notdisplayedButton")
-Offscreen = (By.ID, "offscreenButton")
-
-list_of_buttons = [Removed, Zero_Width, Overlapped, Opacity, Visibility_Hidden, Display_None, Offscreen]
-
-for item in list_of_buttons:
-elements = driver.find_elements(*item)
+buttons = [removed_btn, zeroWidth_btn, overlapped_btn, opacity_btn, visibilityHidden_btn, displayNone_btn, offscreen_btn]
 
 
-time.sleep(3)
+def visibility():
+    try:
+        driver.get("http://www.uitestingplayground.com/")
+        time.sleep(5)
 
-if driver.find_element(By.XPATH, "//*[@id='transparentButton']").get_attribute("style"):
-    print("Removed button was hided")
+        visibility = driver.find_element(By.LINK_TEXT, "Visibility")
+        visibility.click()
+        hide_button = driver.find_element(By.ID, "hideButton")
+        hide_button.click()
+
+        for item in buttons:
+            elements = driver.find_elements(*item)
+
+            if item == removed_btn:
+                assert len(elements) == 0,  ValueError (f"Removed button still exists: {item}")
+                continue
+
+            element = elements[0]
+
+            if item == zeroWidth_btn:
+                assert "btn btn-warning zerowidth" in elements.get_attribute("class"), ValueError (f"")
+            elif item == overlapped_btn:
+                hiding_layer = driver.find_elements(By.ID, "hidingLayer")
+                assert len(hiding_layer) > 0, ValueError (f"")
+            elif item == opacity_btn:
+                assert "opacity: 0;" in elements.get_attribute("style"), ValueError (f"")
+            elif item == visibilityHidden_btn:
+                assert "visibility: hidden;" in elements.get_attribute("style"), ValueError (f"")
+            elif item == displayNone_btn:
+                assert "display: none;" in elements.get_attribute("style"), ValueError (f"")
+            elif item == offscreen_btn:
+                assert "btn btn-info offscreen" in elements.get_attribute("class"), ValueError (f"")
+
+                print("Visibility test passed successfully")  
+
+    except Exception as e:
+        print(f"Visibility test failed: {e}")        
+
+    driver.quit()
+
+def progress():
+    try:
+        driver.get("http://www.uitestingplayground.com/")
+        time.sleep(5)
+
+        progress_bar = driver.find_element(By.XPATH, "//a[@href='/progressbar']")
+        progress_bar.click()
+        start_btn = driver.find_element(By.ID, "startButton")
+        start_btn.click()
+        time.sleep(3)
+        stop_btn = driver.find_element(By.ID, 'stopButton')
+        stop_btn.click()
+        time.sleep(3)
+        result = driver.find_element(By.PARTIAL_LINK_TEXT, "duration: 2890").text
+        driver.save_screenshot("screen.png")
+
+    except Exception as e:
+        print(f"Progress bar faild: {e} ")    
+
+    driver.quit()
+
+def text_input():
+    try:
+        driver.get("http://www.uitestingplayground.com/")
+        time.sleep(5)
+
+        text_input_btn = driver.find_element(By.XPATH, "//a[@href='/textinput']")
+        text_input_btn.click()
+
+        text = "testing text"
+        new_text_btn = driver.find_element(By.ID, "newButtonName")
+        new_text_btn.send_keys(text)
+        updating_btn = driver.find_element(By.ID, "updatingButton")
+        updating_btn.click()
+
+        if driver.find_element(By.ID, "updatingButton").text == text:
+            print("The button text is the same as entered text")
+        else:
+              print("The button text is the same as entered text")  
+
+    except Exception as e:
+        print(f"Text input faild: {e}")        
+
+    driver.quit()
 
 
+if __name__ == "__main__":
 
-driver.back()
+    driver = webdriver.Chrome()
+    driver.maximize_window()
 
-progress_bar = driver.find_element(By.XPATH, "//a[@href='/progressbar']")
-progress_bar.click()
-start_button = driver.find_element(By.ID, "startButton").click()
-time.sleep(3)
-stop_button = driver.find_element(By.ID, 'stopButton').click()
-time.sleep(3)
-text = driver.find_element(By.PARTIAL_LINK_TEXT, "duration: 2890").text
+    visibility()
+    progress()
+    text_input()
 
-driver.save_screenshot("screen.png")
-
-driver.back()
-text_input = driver.find_element(By.XPATH, "//a[@href='/textinput']").click
-type_new_text = driver.find_element(By.ID, "newButtonName")
-
-entered_text = "text"
-type_new_text.send_keys(entered_text)
-
-button = driver.find_element(By.ID, "updatingButton").click
-
-if driver.find_element(By.ID, "updatingButton").get_attribute("text") == entered_text:
-    print("The button text is the same as entered text")
 
 
 
