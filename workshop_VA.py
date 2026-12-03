@@ -34,13 +34,13 @@ def visibility():
         
         for item in btns:
 
-            elements = driver.find_elements(*item)
+            elements_list = driver.find_elements(*item)
 
             if item == remove_btn:
-                assert len(elements) == 0, ValueError(f"Expected 0 elements for {item}")
+                assert len(elements_list) == 0, ValueError(f"Expected 0 elements for {item}")
                 continue
 
-            elements = elements[0]
+            elements = elements_list[0]
 
             if item == zeroWidth_btn:
                 assert "zerowidth" in elements.get_attribute("class"), ValueError(f"Expected 'zerowidth' not in class for {item}") 
