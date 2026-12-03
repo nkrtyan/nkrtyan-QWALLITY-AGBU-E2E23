@@ -14,6 +14,5 @@ def test_get_fundamental_course(course_id, headers):
                 if int(course_id) == i['id']:
                     print('New course is in list')
 
-
     except requests.RequestException as e:
         print(e)

@@ -18,18 +18,18 @@ def login_facebook():
     password.send_keys(os.getenv('FACEBOOK_PASSWORD'))
 
     submit.click()
+ 
+    search = driver.find_elements(By.XPATH, '//input[@placeholder="Поиск Facebook"]')
 
-    if 'login' not in driver.current_url:
+    if search:
         print('Login successful')
     else:
-        print('Login failed')   
-
-
-
+        print('Login failed') 
 
 
 if __name__ == '__main__':
     login_facebook()
+
 
 
 
