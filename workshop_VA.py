@@ -18,7 +18,6 @@ btns = [remove_btn, zeroWidth_btn, overlapp_btn, transparent_btn, invisible_btn,
 def make_driver():
     options = webdriver.ChromeOptions()
     options.add_argument("--ignore-certificate-errors")
-    options.add_argument("--start-maximized")
     return webdriver.Chrome(options=options)
 
 def visibility():
@@ -47,7 +46,7 @@ def visibility():
                 assert "zerowidth" in elements.get_attribute("class"), ValueError(f"Expected 'zerowidth' not in class for {item}") 
             elif item == overlapp_btn:
                 hiding_layer = driver.find_elements(By.ID, "hidingLayer")
-                assert len(hiding_layer) > 0, ValueError(f"Expected 'hidingLayer' div to cover {item}")
+                assert len(hiding_layer) > 0, ValueError(f"Expected 'hidingLayer' div don't cover {item}")
             elif item == transparent_btn:
                 assert "opacity: 0" in elements.get_attribute("style"), ValueError(f"Expected 'opacity: 0' not in style for {item}")
             elif item == invisible_btn:
@@ -77,12 +76,6 @@ def progress_bar():
         stop_btn.click()
         result = driver.find_element(By.ID, "result").text
         print(result)
-        
-        # start_time = time.time()
-        # stop_btn.click()
-        # end_time = time.time()
-        # duration = end_time - start_time
-        # print(duration)
     except Exception as e:
         print(f"Progress Bar failed: {e}")
 
