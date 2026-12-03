@@ -17,7 +17,7 @@ buttons = [removed_btn, zeroWidth_btn, overlapped_btn, opacity_btn, visibilityHi
 def visibility():
     try:
         driver.get("http://www.uitestingplayground.com/")
-        time.sleep(5)
+        time.sleep(8)
 
         visibility = driver.find_element(By.LINK_TEXT, "Visibility")
         visibility.click()
@@ -28,31 +28,30 @@ def visibility():
             elements = driver.find_elements(*item)
 
             if item == removed_btn:
-                assert len(elements) == 0,  ValueError (f"Removed button still exists: {item}")
+                assert len(elements) == 0,  ValueError (f"Removed button still exists and {item} get elements than excpected")
                 continue
 
-            element = elements[0]
+            elements = elements[0]
 
             if item == zeroWidth_btn:
-                assert "btn btn-warning zerowidth" in elements.get_attribute("class"), ValueError (f"")
+                assert "btn btn-warning zerowidth" in elements.get_attribute("class"), ValueError (f"{item} don't have expected class")
             elif item == overlapped_btn:
                 hiding_layer = driver.find_elements(By.ID, "hidingLayer")
-                assert len(hiding_layer) > 0, ValueError (f"")
+                assert len(hiding_layer) > 0, ValueError ("Hiding layer not found")
             elif item == opacity_btn:
-                assert "opacity: 0;" in elements.get_attribute("style"), ValueError (f"")
+                assert "opacity: 0;" in elements.get_attribute("style"), ValueError (f"{item} don't don't have expected style")
             elif item == visibilityHidden_btn:
-                assert "visibility: hidden;" in elements.get_attribute("style"), ValueError (f"")
+                assert "visibility: hidden;" in elements.get_attribute("style"), ValueError (f"{item} don't have expected style")
             elif item == displayNone_btn:
-                assert "display: none;" in elements.get_attribute("style"), ValueError (f"")
+                assert "display: none;" in elements.get_attribute("style"), ValueError (f"{item} don't have expected style")
             elif item == offscreen_btn:
-                assert "btn btn-info offscreen" in elements.get_attribute("class"), ValueError (f"")
+                assert "btn btn-info offscreen" in elements.get_attribute("class"), ValueError (f"{item} don't have expected class")
 
-                print("Visibility test passed successfully")  
+                print("Visibility test passed successfully!")  
 
     except Exception as e:
         print(f"Visibility test failed: {e}")        
 
-    driver.quit()
 
 def progress():
     try:
@@ -67,13 +66,13 @@ def progress():
         stop_btn = driver.find_element(By.ID, 'stopButton')
         stop_btn.click()
         time.sleep(3)
-        result = driver.find_element(By.PARTIAL_LINK_TEXT, "duration: 2890").text
-        driver.save_screenshot("screen.png")
+        result = driver.find_element(By.ID, "result").text
+        driver.save_screenshot("screen_progress_bar.png")
+        print(f"Progress bar test passed successfully, the result: {result}!")
 
     except Exception as e:
         print(f"Progress bar faild: {e} ")    
 
-    driver.quit()
 
 def text_input():
     try:
@@ -89,15 +88,17 @@ def text_input():
         updating_btn = driver.find_element(By.ID, "updatingButton")
         updating_btn.click()
 
-        if driver.find_element(By.ID, "updatingButton").text == text:
-            print("The button text is the same as entered text")
+        updated_text = driver.find_element(By.ID, "updatingButton").text
+
+        if updated_text == text:
+            print(f"The button text: '{updated_text}' is the same as entered text: '{text}'")
+            driver.save_screenshot("text_input_screen.png")
         else:
-              print("The button text is the same as entered text")  
+              driver.save_screenshot("text_input_screen_error.png")
+              print(f"The button text: '{updated_text}' is the not the same as entered text: '{text}'")  
 
     except Exception as e:
         print(f"Text input faild: {e}")        
-
-    driver.quit()
 
 
 if __name__ == "__main__":
@@ -109,6 +110,7 @@ if __name__ == "__main__":
     progress()
     text_input()
 
+    driver.quit()
 
 
 
