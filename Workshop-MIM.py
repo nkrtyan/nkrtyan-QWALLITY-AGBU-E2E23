@@ -39,7 +39,6 @@ locators = {
 
 
 def visibility_test(driver, locators):
-   logger.info("===== Visibility test started =====")
    try:
        logger.info(f"Opening {URL}")
        driver.get(URL)
@@ -98,7 +97,7 @@ def progress_bar_test(driver, locators):
        driver.find_element(*locators["Stop_button"]).click()
        time.sleep(1)
 
-       result = driver.find_element(*locators["Result_label"]).text  # "Result: 12, duration: 5010"
+       result = driver.find_element(*locators["Result_label"]).text
        logger.info(f"Result label: {result}")
        duration = result.split("duration:")[1].strip()
        logger.info(f"Duration: {duration}")
@@ -108,15 +107,15 @@ def progress_bar_test(driver, locators):
 
 
 def test_input_text(driver, locators):
-   try:
+    text = "Workshop_MIM"
+    try:
        logger.info(f"Opening {URL}")
        driver.get(URL)
        time.sleep(2)
        logger.info("Clicking 'Text Input' link")
        driver.find_element(*locators["Text_input_link"]).click()
        time.sleep(2)
-
-       text = "Workshop_MIM"
+       
        logger.info(f"Entering text: {text}")
        driver.find_element(*locators["Text_field"]).send_keys(text)
        logger.info("Clicking the button")
@@ -125,20 +124,17 @@ def test_input_text(driver, locators):
 
        button_text = driver.find_element(*locators["Updating_button"]).text
        logger.info(f"Button text is: {button_text}")
-       assert button_text == text, f"Expected '{text}', got '{button_text}'"
+       assert button_text == text
        logger.info("Text input test PASSED")
-   except AssertionError as e:
+    except AssertionError as e:
        logger.error(f"Text input test FAILED: {e}")
 
 
 if __name__ == "__main__":
-   logger.info("Starting Chrome")
    driver = webdriver.Chrome()
    driver.maximize_window()
-   try:
-       visibility_test(driver, locators)
-       progress_bar_test(driver, locators)
-       test_input_text(driver, locators)
-   finally:
-       driver.quit()
-       logger.info("Chrome closed")
+   
+   visibility_test(driver, locators)
+   progress_bar_test(driver, locators)
+   test_input_text(driver, locators)
+   driver.quit()
