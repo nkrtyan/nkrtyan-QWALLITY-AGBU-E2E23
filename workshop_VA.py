@@ -73,7 +73,7 @@ def visibility():
     except Exception as e:
         print(f"Visibility failed: {e}")
     finally:
-        driver.quit()
+        driver.close()
 
 
 
@@ -95,7 +95,7 @@ def progress_bar():
     except Exception as e:
         print(f"Progress Bar failed: {e}")
     finally:
-        driver.quit()
+        driver.close()
 
 
 def test_input():
@@ -117,7 +117,7 @@ def test_input():
     except Exception as e:
         print(f"Text Input failed: {e}")
     finally:
-        driver.quit()
+        driver.close()
 
 
 if __name__ == "__main__":
