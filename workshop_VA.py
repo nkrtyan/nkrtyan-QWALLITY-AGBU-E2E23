@@ -12,20 +12,31 @@ transparent_btn = (By.ID, "transparentButton")
 invisible_btn = (By.ID, "invisibleButton")
 notdisplayed_btn = (By.ID, "notdisplayedButton")
 offscreen_btn = (By.ID, "offscreenButton")
+visibility_btn = (By.LINK_TEXT, "Visibility")
+hiding_layer_btn = (By.ID, "hidingLayer")
+progressbar_btn = (By.LINK_TEXT, "Progress Bar")
+start_btn = (By.ID, "startButton")
+stop_btn = (By.ID, "stopButton")
+result_btn = (By.ID, "result")
+textinput_btn = (By.LINK_TEXT, "Text Input")
+new_btn = (By.ID, "newButtonName")
+update_btn = (By.ID, "updatingButton")
 
 btns = [remove_btn, zeroWidth_btn, overlapp_btn, transparent_btn, invisible_btn, notdisplayed_btn, offscreen_btn]
 
 def make_driver():
     options = webdriver.ChromeOptions()
     options.add_argument("--ignore-certificate-errors")
+    options.add_argument("--start-maximized")
     return webdriver.Chrome(options=options)
 
 def visibility():
+    driver = make_driver()
     try:
         driver.get(BASE_URL)
 
-        visibility_btn = driver.find_element(By.LINK_TEXT, "Visibility")
-        visibility_btn.click()
+        visibility_button = driver.find_element(*visibility_btn)
+        visibility_button.click()
         time.sleep(2)
 
         hide_button = driver.find_element(*hide_btn)
@@ -45,7 +56,7 @@ def visibility():
             if item == zeroWidth_btn:
                 assert "zerowidth" in elements.get_attribute("class"), ValueError(f"Expected 'zerowidth' not in class for {item}") 
             elif item == overlapp_btn:
-                hiding_layer = driver.find_elements(By.ID, "hidingLayer")
+                hiding_layer = driver.find_elements(*hiding_layer_btn)
                 assert len(hiding_layer) > 0, ValueError(f"Expected 'hidingLayer' div don't cover {item}")
             elif item == transparent_btn:
                 assert "opacity: 0" in elements.get_attribute("style"), ValueError(f"Expected 'opacity: 0' not in style for {item}")
@@ -61,51 +72,55 @@ def visibility():
         print("Visibility test passed!")
     except Exception as e:
         print(f"Visibility failed: {e}")
+    finally:
+        driver.quit()
 
 
 
 def progress_bar():
+    driver = make_driver()
     try:
         driver.get(BASE_URL)
-        progressbar_btn =driver.find_element(By.LINK_TEXT, "Progress Bar")
-        progressbar_btn.click()
-        start_btn = driver.find_element(By.ID, "startButton")
-        start_btn.click()
+        progressbar_button = driver.find_element(*progressbar_btn)
+        progressbar_button.click()
+        start_button = driver.find_element(*start_btn)
+        start_button.click()
         time.sleep(2)
-        stop_btn = driver.find_element(By.ID, "stopButton")
-        stop_btn.click()
-        result = driver.find_element(By.ID, "result").text
-        print(result)
+        stop_button = driver.find_element(*stop_btn)
+        stop_button.click()
+        result_button = driver.find_element(*result_btn)
+        print(result_button.text)
+        duration = result_button.text.split("duration:")[1].strip()
+        print(f"duration: {duration}")
     except Exception as e:
         print(f"Progress Bar failed: {e}")
+    finally:
+        driver.quit()
 
 
 def test_input():
+    driver = make_driver()
     try:
         driver.get(BASE_URL)
-        textinput_btn = driver.find_element(By.LINK_TEXT, "Text Input")
-        textinput_btn.click()
+        textinput_button = driver.find_element(*textinput_btn)
+        textinput_button.click()
 
         text = "Varduhi Armine"
-        new_btn = driver.find_element(By.ID, "newButtonName")
-        new_btn.send_keys(text)
-        update_btn = driver.find_element(By.ID, "updatingButton")
-        update_btn.click()
+        new_button = driver.find_element(*new_btn)
+        new_button.send_keys(text)
+        update_button = driver.find_element(*update_btn)
+        update_button.click()
 
-        assert text in update_btn.text, ValueError("Expected text not found")
+        assert text in update_button.text, ValueError("Expected text not found")
         driver.save_screenshot("screen.png")
         print("Text input test passed")
     except Exception as e:
         print(f"Text Input failed: {e}")
+    finally:
+        driver.quit()
 
 
 if __name__ == "__main__":
-    driver = make_driver()
-    driver.maximize_window()
-    time.sleep(2)
-    try:
-        visibility()
-        progress_bar()
-        test_input()
-    finally:
-        driver.quit()
+    visibility()
+    progress_bar()
+    test_input()
