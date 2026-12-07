@@ -3,6 +3,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import Select
 import time
 
+
 removed_btn= (By.ID, "removedButton")
 zeroWidth_btn = (By.ID, "zeroWidthButton")
 overlapped_btn = (By.ID, "overlappedButton")
@@ -30,9 +31,7 @@ def visibility():
             if item == removed_btn:
                 assert len(elements) == 0,  ValueError (f"Removed button still exists and {item} get elements than excpected")
                 continue
-
             elements = elements[0]
-
             if item == zeroWidth_btn:
                 assert "btn btn-warning zerowidth" in elements.get_attribute("class"), ValueError (f"{item} don't have expected class")
             elif item == overlapped_btn:
@@ -55,10 +54,10 @@ def visibility():
 
 def progress():
     try:
-        driver.get("http://www.uitestingplayground.com/")
+        driver.get("http://www.uitestingplayground.com/") #TODO replace to up 
         time.sleep(5)
 
-        progress_bar = driver.find_element(By.XPATH, "//a[@href='/progressbar']")
+        progress_bar = driver.find_element(By.LINK_TEXT, "Progress Bar")
         progress_bar.click()
         start_btn = driver.find_element(By.ID, "startButton")
         start_btn.click()
@@ -66,7 +65,9 @@ def progress():
         stop_btn = driver.find_element(By.ID, 'stopButton')
         stop_btn.click()
         time.sleep(3)
-        result = driver.find_element(By.ID, "result").text
+        result = driver.find_element(By.ID, "result").text #TODO split "duration part"
+
+
         driver.save_screenshot("screen_progress_bar.png")
         print(f"Progress bar test passed successfully, the result: {result}!")
 
@@ -79,8 +80,8 @@ def text_input():
         driver.get("http://www.uitestingplayground.com/")
         time.sleep(5)
 
-        text_input_btn = driver.find_element(By.XPATH, "//a[@href='/textinput']")
-        text_input_btn.click()
+        text_input_btn = driver.find_element(By.LINK_TEXT, "//a[@href='/textinput']")
+        text_input_btn.click() 
 
         text = "testing text"
         new_text_btn = driver.find_element(By.ID, "newButtonName")
@@ -103,7 +104,7 @@ def text_input():
 
 if __name__ == "__main__":
 
-    driver = webdriver.Chrome()
+    driver = webdriver.Chrome() # TODO add function brower ()
     driver.maximize_window()
 
     visibility()
