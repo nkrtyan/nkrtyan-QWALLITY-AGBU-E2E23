@@ -1,22 +1,21 @@
-import logging
 from selenium.webdriver.common.by import By
+from pom.base_page import BasePage
 
 
-class DuckDuckGoResultPage:
+class DuckDuckGoResultPage(BasePage):
     link_divs = (By.XPATH, '//a[@class="eVNpHGjtxRBq_gLOfGDr LQNqh2U1kzYxREs65IJu"]')
     search_input = (By.ID, "search_form_input")
 
-    def __init__(self, browser):
-        self.browser = browser
+    def __init__(self, browser, timeout=10):
+        super().__init__(browser, timeout)
 
     def link_div_count(self):
-        link_divs = self.browser.find_elements(*self.link_divs)
-        count = len(link_divs)
-        logging.info(f"Found {count} result links")
+        links = self.find_all(self.link_divs)
+        count = len(links)
+        self.logger.info(f"Found {count} result links")
         return count
 
     def search_input_value(self):
-        search_input = self.browser.find_element(*self.search_input)
-        value = search_input.get_attribute("value")
-        logging.info(f"Result search bar value: '{value}'")
+        value = self.find(self.search_input).get_attribute("value")
+        self.logger.info(f"Result search bar value: '{value}'")
         return value
