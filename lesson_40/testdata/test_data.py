@@ -1,0 +1,1 @@
+negative_phrase = "#@%ndwjd_nonexistent_query_999"
