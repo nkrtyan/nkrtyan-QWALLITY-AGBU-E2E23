@@ -1,5 +1,5 @@
 from selenium import webdriver
-from TestData import data 
+from TestData import data
 
 
 class Helper:
