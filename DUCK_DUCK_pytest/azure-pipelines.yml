@@ -1,0 +1,39 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest   # Chrome is pre-installed on Microsoft-hosted agents
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+
+  - script: |
+      python -m pip install --upgrade pip
+      pip install -r requirements.txt
+    displayName: Install dependencies
+
+  - script: pytest
+    displayName: Run tests
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results/junit.xml
+      failTaskOnFailedTests: true
+
+  - task: CopyFiles@2
+    condition: succeededOrFailed()
+    inputs:
+      contents: 'logs_*/**'
+      targetFolder: $(Build.ArtifactStagingDirectory)
+
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: $(Build.ArtifactStagingDirectory)
+      artifact: logs-and-screenshots
+      publishLocation: pipeline
+    displayName: Publish logs and screenshots
