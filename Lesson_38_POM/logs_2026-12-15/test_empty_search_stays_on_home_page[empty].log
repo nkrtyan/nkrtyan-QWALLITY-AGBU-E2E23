@@ -1,0 +1,33 @@
+2026-12-15 03:09:26,713 - INFO - test_empty_search_stays_on_home_page[empty] is started
+2026-12-15 03:09:26,920 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:11:26,989 - ERROR - Go to page failed: HTTPConnectionPool(host='localhost', port=64737): Read timed out. (read timeout=120)
+2026-12-15 03:13:27,040 - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='localhost', port=64737): Read timed out. (read timeout=120)")': /session/95bc1c4d5714f1fda57542c7422acaf7/screenshot
+2026-12-15 03:15:27,060 - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='localhost', port=64737): Read timed out. (read timeout=120)")': /session/95bc1c4d5714f1fda57542c7422acaf7/screenshot
+2026-12-15 03:17:27,086 - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPConnectionPool(host='localhost', port=64737): Read timed out. (read timeout=120)")': /session/95bc1c4d5714f1fda57542c7422acaf7/screenshot
+2026-12-15 03:18:27,994 - ERROR - Open home page failed: Message: timeout: Timed out receiving message from renderer: 10.000
+  (Session info: chrome=159.0.8154.59)
+Stacktrace:
+0   chromedriver                        0x0000000104963944 chromedriver + 3012932
+1   chromedriver                        0x0000000104cc8e44 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148224
+2   chromedriver                        0x0000000104cbdae0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102300
+3   chromedriver                        0x0000000104cbd8c8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101764
+4   chromedriver                        0x0000000104cbc1ac __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95848
+5   chromedriver                        0x0000000104cbc664 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 97056
+6   chromedriver                        0x0000000104cd2c58 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 188692
+7   chromedriver                        0x0000000104d3b4d8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 616852
+8   chromedriver                        0x0000000104cadd7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37432
+9   chromedriver                        0x0000000104d32434 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579824
+10  chromedriver                        0x0000000104cadd7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37432
+11  chromedriver                        0x0000000104cf8a78 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343860
+12  chromedriver                        0x0000000104923c70 chromedriver + 2751600
+13  chromedriver                        0x0000000104936030 chromedriver + 2826288
+14  chromedriver                        0x000000010491b9ec chromedriver + 2718188
+15  chromedriver                        0x00000001049368f8 chromedriver + 2828536
+16  chromedriver                        0x000000010490f10c chromedriver + 2666764
+17  chromedriver                        0x0000000104952944 chromedriver + 2943300
+18  chromedriver                        0x0000000104952ab8 chromedriver + 2943672
+19  chromedriver                        0x00000001049634c4 chromedriver + 3011780
+20  libsystem_pthread.dylib             0x0000000180c19c04 _pthread_start + 132
+21  libsystem_pthread.dylib             0x0000000180c14ba4 thread_start + 4
+
+2026-12-15 03:18:28,360 - INFO - test_empty_search_stays_on_home_page[empty] is finished

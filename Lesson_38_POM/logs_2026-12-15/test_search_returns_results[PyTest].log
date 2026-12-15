@@ -1,0 +1,14 @@
+2026-12-15 03:02:41,817 - INFO - test_search_returns_results[PyTest] is started
+2026-12-15 03:02:41,891 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:02:53,426 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:03:25,284 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:03:25,292 - INFO - Submitted search (6 chars)
+2026-12-15 03:03:25,327 - INFO - URL contains: q=
+2026-12-15 03:03:25,327 - INFO - Results page is opened
+2026-12-15 03:03:25,336 - INFO - Page title is - PyTest at DuckDuckGo
+2026-12-15 03:03:25,374 - INFO - Got attribute value for element ('name', 'q'): PyTest
+2026-12-15 03:03:36,565 - ERROR - Get all texts failed for ('css selector', "a[data-testid='result-title-a']"): Message: 
+
+2026-12-15 03:03:46,831 - ERROR - Get result titles failed: Message: 
+
+2026-12-15 03:03:47,271 - INFO - test_search_returns_results[PyTest] is finished

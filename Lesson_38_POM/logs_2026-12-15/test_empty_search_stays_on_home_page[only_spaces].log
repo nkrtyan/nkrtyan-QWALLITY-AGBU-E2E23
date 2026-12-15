@@ -1,0 +1,8 @@
+2026-12-15 03:18:31,184 - INFO - test_empty_search_stays_on_home_page[only_spaces] is started
+2026-12-15 03:18:31,188 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:18:47,765 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:18:47,929 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:18:47,929 - INFO - Submitted search (5 chars)
+2026-12-15 03:18:49,945 - INFO - Current URL is - https://duckduckgo.com/
+2026-12-15 03:18:49,964 - INFO - Element ('name', 'q') is displayed: True
+2026-12-15 03:18:49,968 - INFO - test_empty_search_stays_on_home_page[only_spaces] is finished

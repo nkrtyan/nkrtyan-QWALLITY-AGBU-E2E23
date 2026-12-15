@@ -1,0 +1,12 @@
+2026-12-15 03:03:54,387 - INFO - test_search_is_case_insensitive is started
+2026-12-15 03:03:54,394 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:04:10,354 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:04:53,051 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:04:53,058 - INFO - Submitted search (8 chars)
+2026-12-15 03:04:53,082 - INFO - URL contains: q=
+2026-12-15 03:04:53,082 - INFO - Results page is opened
+2026-12-15 03:05:03,392 - ERROR - Get all texts failed for ('css selector', "a[data-testid='result-title-a']"): Message: 
+
+2026-12-15 03:05:04,158 - ERROR - Get result titles failed: Message: 
+
+2026-12-15 03:05:04,235 - INFO - test_search_is_case_insensitive is finished

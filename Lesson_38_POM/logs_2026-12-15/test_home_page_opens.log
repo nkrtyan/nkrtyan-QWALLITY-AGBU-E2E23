@@ -1,0 +1,6 @@
+2026-12-15 02:59:51,985 - INFO - test_home_page_opens is started
+2026-12-15 02:59:51,996 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:00:07,277 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:00:07,286 - INFO - Page title is - DuckDuckGo - Protection. Privacy. Peace of mind.
+2026-12-15 03:00:07,306 - INFO - Element ('name', 'q') is displayed: True
+2026-12-15 03:00:07,313 - INFO - test_home_page_opens is finished

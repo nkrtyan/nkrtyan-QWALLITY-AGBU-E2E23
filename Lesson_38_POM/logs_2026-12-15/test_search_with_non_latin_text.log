@@ -1,0 +1,13 @@
+2026-12-15 03:05:12,775 - INFO - test_search_with_non_latin_text is started
+2026-12-15 03:05:12,824 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:05:27,283 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:06:20,526 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:06:20,528 - INFO - Submitted search (8 chars)
+2026-12-15 03:06:20,558 - INFO - URL contains: q=
+2026-12-15 03:06:20,559 - INFO - Results page is opened
+2026-12-15 03:06:20,593 - INFO - Got attribute value for element ('name', 'q'): Հայաստան
+2026-12-15 03:06:30,894 - ERROR - Get all texts failed for ('css selector', "a[data-testid='result-title-a']"): Message: 
+
+2026-12-15 03:06:31,111 - ERROR - Get result titles failed: Message: 
+
+2026-12-15 03:06:31,135 - INFO - test_search_with_non_latin_text is finished

@@ -1,0 +1,14 @@
+2026-12-15 03:01:38,015 - INFO - test_search_returns_results[Python] is started
+2026-12-15 03:01:38,026 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:01:49,383 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:02:24,448 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:02:24,452 - INFO - Submitted search (6 chars)
+2026-12-15 03:02:24,480 - INFO - URL contains: q=
+2026-12-15 03:02:24,480 - INFO - Results page is opened
+2026-12-15 03:02:24,493 - INFO - Page title is - Python at DuckDuckGo
+2026-12-15 03:02:24,527 - INFO - Got attribute value for element ('name', 'q'): Python
+2026-12-15 03:02:34,941 - ERROR - Get all texts failed for ('css selector', "a[data-testid='result-title-a']"): Message: 
+
+2026-12-15 03:02:35,790 - ERROR - Get result titles failed: Message: 
+
+2026-12-15 03:02:35,910 - INFO - test_search_returns_results[Python] is finished

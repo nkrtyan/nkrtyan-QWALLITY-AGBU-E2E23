@@ -1,0 +1,9 @@
+2026-12-15 03:18:51,437 - INFO - test_special_characters_search is started
+2026-12-15 03:18:51,438 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:19:04,361 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:19:04,584 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:19:04,584 - INFO - Submitted search (14 chars)
+2026-12-15 03:19:06,598 - INFO - Current URL is - https://duckduckgo.com/
+2026-12-15 03:19:06,606 - INFO - No JavaScript alert
+2026-12-15 03:19:06,618 - INFO - Got attribute value for element ('name', 'q'): !%$#*&()^%$#@@
+2026-12-15 03:19:06,621 - INFO - test_special_characters_search is finished

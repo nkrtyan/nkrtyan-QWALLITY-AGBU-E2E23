@@ -1,0 +1,8 @@
+2026-12-15 03:19:08,386 - INFO - test_too_long_query_shows_error is started
+2026-12-15 03:19:08,387 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:19:20,625 - INFO - Opened DuckDuckGo home page
+2026-12-15 03:19:28,221 - INFO - Entered text into element: ('name', 'q')
+2026-12-15 03:19:28,222 - INFO - Submitted search (1000 chars)
+2026-12-15 03:19:28,229 - INFO - URL contains: 50x.html
+2026-12-15 03:19:28,257 - INFO - Got text for element ('tag name', 'body')
+2026-12-15 03:19:28,261 - INFO - test_too_long_query_shows_error is finished

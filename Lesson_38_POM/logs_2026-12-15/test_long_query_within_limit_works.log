@@ -1,0 +1,47 @@
+2026-12-15 03:06:35,299 - INFO - test_long_query_within_limit_works is started
+2026-12-15 03:06:35,335 - INFO - Opening page: https://duckduckgo.com/
+2026-12-15 03:06:53,451 - ERROR - Go to page failed: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: Unable to receive message from renderer
+  (Session info: chrome=159.0.8154.59); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+0   chromedriver                        0x000000010120f944 chromedriver + 3012932
+1   chromedriver                        0x0000000101574e44 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148224
+2   chromedriver                        0x0000000101569ae0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 102300
+3   chromedriver                        0x00000001015698c8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 101764
+4   chromedriver                        0x0000000101568c88 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 98628
+5   chromedriver                        0x000000010157e0cc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 185736
+6   chromedriver                        0x00000001015de814 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 580816
+7   chromedriver                        0x0000000101559d7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37432
+8   chromedriver                        0x00000001015a4a78 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343860
+9   chromedriver                        0x00000001011cfc70 chromedriver + 2751600
+10  chromedriver                        0x00000001011e2030 chromedriver + 2826288
+11  chromedriver                        0x00000001011c79ec chromedriver + 2718188
+12  chromedriver                        0x00000001011e28f8 chromedriver + 2828536
+13  chromedriver                        0x00000001011bb10c chromedriver + 2666764
+14  chromedriver                        0x00000001011fe944 chromedriver + 2943300
+15  chromedriver                        0x00000001011feab8 chromedriver + 2943672
+16  chromedriver                        0x000000010120f4c4 chromedriver + 3011780
+17  libsystem_pthread.dylib             0x0000000180c19c04 _pthread_start + 132
+18  libsystem_pthread.dylib             0x0000000180c14ba4 thread_start + 4
+
+2026-12-15 03:06:53,706 - ERROR - Open home page failed: Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+0   chromedriver                        0x000000010120f944 chromedriver + 3012932
+1   chromedriver                        0x0000000101574cec __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 147880
+2   chromedriver                        0x00000001015a40a4 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 341344
+3   chromedriver                        0x0000000100f4c71c chromedriver + 116508
+4   chromedriver                        0x00000001015c3948 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 470532
+5   chromedriver                        0x00000001015c3338 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 468980
+6   chromedriver                        0x0000000101554ebc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 17272
+7   chromedriver                        0x00000001015553f0 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 18604
+8   chromedriver                        0x00000001015558b8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 19828
+9   chromedriver                        0x00000001011cfc70 chromedriver + 2751600
+10  chromedriver                        0x00000001011e2030 chromedriver + 2826288
+11  chromedriver                        0x00000001011c79ec chromedriver + 2718188
+12  chromedriver                        0x00000001011e28f8 chromedriver + 2828536
+13  chromedriver                        0x00000001011bb10c chromedriver + 2666764
+14  chromedriver                        0x0000000101554a94 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 16208
+15  chromedriver                        0x0000000100f48bec chromedriver + 101356
+16  dyld                                0x0000000180851d50 start + 7180
+
+2026-12-15 03:08:00,939 - INFO - test_long_query_within_limit_works is finished
