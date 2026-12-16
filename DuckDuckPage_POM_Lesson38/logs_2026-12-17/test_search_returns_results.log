@@ -1,0 +1,12 @@
+17-12-2026 ---- INFO ----- test_search_returns_results is started
+17-12-2026 ---- INFO ----- Starting positive test
+17-12-2026 ---- INFO ----- Opening page https://www.duckduckgo.com
+17-12-2026 ---- INFO ----- Searching for 'Elephant'
+17-12-2026 ---- INFO ----- Entered text into the element: ('name', 'q')
+17-12-2026 ---- INFO ----- Verifying positive results
+17-12-2026 ---- INFO ----- 10 elements are displayed
+17-12-2026 ---- INFO ----- Results found: 10
+17-12-2026 ---- INFO ----- Search input value: Elephant
+17-12-2026 ---- INFO ----- Search field contains the same Elephant.
+17-12-2026 ---- INFO ----- Positive test passed
+17-12-2026 ---- INFO ----- test_search_returns_results is finished

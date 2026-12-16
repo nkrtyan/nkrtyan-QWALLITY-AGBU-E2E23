@@ -1,52 +1,60 @@
-
 import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+from helper import Helper
 
-class DuckDuckGoResultPage:
 
-    link_divs = (By.CSS_SELECTOR, ".EKtkFWMYpwzMKOYr0GYm LQVY1Jpkk8nyJ6HBWKAk")
-    search_input = (By.ID, 'search_form_input')
+class DuckDuckGoResultPage(Helper):
+
+    link_divs = (By.CSS_SELECTOR, "article[data-testid='result']")
+    search_input = (By.NAME, 'q')
     no_results_message = (By.XPATH, "//*[contains(text(), 'No results found')]")
 
-    def __init__(self, browser):
+    def __init__(self, browser, logging_setup):
         self.browser = browser
+        self.logging_setup = logging_setup
 
-    def wait_for_results(self):
+    def wait_for_results(self, timeout=10):
+        try:
+            WebDriverWait(self.browser, timeout).until(
+                EC.presence_of_all_elements_located(self.link_divs))
+        except Exception as e:
+            self._error_with_screenshot(f"Results did not appear: {e}")
+            raise
 
-        WebDriverWait(self.browser, 10).until(
-            EC.presence_of_element_located(self.link_divs)
-        )
-
-    def wait_for_no_results(self):
-
-        WebDriverWait(self.browser, 10).until(
-            EC.visibility_of_element_located(self.no_results_message)
-        )
+    def wait_for_no_results(self, timeout=10):
+        try:
+            WebDriverWait(self.browser, timeout).until(
+                EC.visibility_of_element_located(self.no_results_message))
+        except Exception as e:
+            self._error_with_screenshot(f"'No results' message did not appear: {e}")
+            raise
 
     def link_div_count(self):
-
-        link_divs = self.browser.find_elements(*self.link_divs)
-
-        logging.info(f"{len(link_divs)} elements are displayed.")
-
-        return len(link_divs)
+        try:
+            link_divs = self.browser.find_elements(*self.link_divs)
+            self.logging_setup.info(f"{len(link_divs)} elements are displayed")
+            return len(link_divs)
+        except Exception as e:
+            self._error_with_screenshot(f"Failed to count result links: {e}")
+            raise
 
     def search_input_value(self):
-
-        search_input = self.browser.find_element(*self.search_input)
-
-        return search_input.get_attribute('value')
+        try:
+            return self.browser.find_element(*self.search_input).get_attribute("value")
+        except Exception as e:
+            self._error_with_screenshot(f"Failed to get search input value: {e}")
+            raise
 
     def no_results_value(self):
+        try:
+            return self.browser.find_element(*self.no_results_message).text
+        except Exception as e:
+            self._error_with_screenshot(f"Failed to get no-result text: {e}")
+            raise
 
-        messages = self.browser.find_elements(*self.no_results_message)
-
-        if len(messages) > 0:
-            return messages[0].text
-        else:
-            return ""
+    
 
     

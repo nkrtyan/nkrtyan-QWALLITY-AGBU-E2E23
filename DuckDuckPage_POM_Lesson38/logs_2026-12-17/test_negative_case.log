@@ -1,0 +1,10 @@
+17-12-2026 ---- INFO ----- test_negative_case is started
+17-12-2026 ---- INFO ----- Starting negative test
+17-12-2026 ---- INFO ----- Opening page https://www.duckduckgo.com
+17-12-2026 ---- INFO ----- Searching for '.%$'
+17-12-2026 ---- INFO ----- Entered text into the element: ('name', 'q')
+17-12-2026 ---- INFO ----- 0 elements are displayed
+17-12-2026 ---- INFO ----- Results found: 0
+17-12-2026 ---- INFO ----- No results message: No results found for .%$
+17-12-2026 ---- INFO ----- Negative test passed,'No results found' displayed as expected.
+17-12-2026 ---- INFO ----- test_negative_case is finished
