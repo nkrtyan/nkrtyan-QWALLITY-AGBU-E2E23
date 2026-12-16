@@ -1,4 +1,3 @@
-import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -54,7 +53,3 @@ class DuckDuckGoResultPage(Helper):
         except Exception as e:
             self._error_with_screenshot(f"Failed to get no-result text: {e}")
             raise
-
-    
-
-    

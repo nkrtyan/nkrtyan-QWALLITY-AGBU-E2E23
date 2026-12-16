@@ -26,4 +26,4 @@ def test_negative_case(browser, logging_setup):
     message = result_page.no_results_value()
     logging.info(f"No results message: {message}")
     assert message != "", "No results message is missing"
-    logging.info("Negative test passed,'No results found' displayed as expected.")
+    logging.info("Negative test passed, 'No results found' displayed as expected.")
